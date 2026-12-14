@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import SectionContainer from '@/components/SectionContainer';
 import PhotoGallery from '@/components/gallery/PhotoGallery';
@@ -20,7 +21,14 @@ export default function GalleryPage() {
           <div className="min-w-0 w-full pb-24 pt-6 text-left sm:pt-12">
             <header className={styles.header}>
               <h1>Gallery</h1>
-              <p className="text-sm text-gray-600 dark:text-gray-400 sm:text-base">Landscapes and water on the Fujifilm X100VI</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400 sm:text-base">
+                <Link
+                  href="/articles/x100vi-film-simulation-loadout"
+                  className="underline decoration-current/40 underline-offset-4 transition-colors hover:text-gray-900 dark:hover:text-gray-100"
+                >
+                  Landscapes and water on the Fujifilm X100VI
+                </Link>
+              </p>
             </header>
             <PhotoGallery photos={galleryPhotos} />
           </div>

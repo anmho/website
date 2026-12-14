@@ -120,7 +120,7 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
       showHideAnimationType: 'zoom',
       showAnimationDuration: 390,
       hideAnimationDuration: 280,
-      bgOpacity: 0.94,
+      bgOpacity: 1,
       loop: false,
       counter: false,
       paddingFn: ({ x }) => ({
@@ -134,6 +134,26 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
     viewer.addFilter('thumbEl', (thumbnail, itemData) => (
       itemData.element?.querySelector<HTMLElement>('[data-print-window]') ?? thumbnail ?? element
     ));
+
+    let hiddenPrint: HTMLElement | undefined;
+    function restorePrint() {
+      hiddenPrint?.removeAttribute('data-zoom-source');
+      hiddenPrint = undefined;
+    }
+    function hideCurrentPrint() {
+      const print = viewer.pswp?.currSlide?.data.element;
+      if (print === hiddenPrint) return;
+      restorePrint();
+      hiddenPrint = print;
+      hiddenPrint?.setAttribute('data-zoom-source', '');
+    }
+
+    // Hide the gallery copy only once the viewer is ready to animate from it.
+    viewer.on('openingAnimationStart', hideCurrentPrint);
+    viewer.on('closingAnimationStart', hideCurrentPrint);
+    viewer.on('closingAnimationEnd', restorePrint);
+    viewer.on('destroy', restorePrint);
+
     // The same frame stays in place while PhotoSwipe replaces the thumbnail.
     viewer.on('imageSizeChange', ({ slide, width, height }) => {
       slide.container.classList.add('film-photo-print');
@@ -172,7 +192,10 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
     });
 
     viewer.init();
-    return () => viewer.destroy();
+    return () => {
+      viewer.destroy();
+      restorePrint();
+    };
   }, [view, filter]);
 
   return (
