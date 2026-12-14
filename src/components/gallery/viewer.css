@@ -1,0 +1,23 @@
+.film-photo-viewer {
+  --pswp-bg: #080808;
+}
+
+.film-photo-viewer .pswp__top-bar {
+  background: none;
+}
+
+.film-photo-viewer .pswp__img:not(.pswp__img--placeholder) {
+  box-shadow: 0 0 0 8px #fff, 0 18px 0 8px #fff;
+}
+
+.film-photo-viewer .pswp__film-caption {
+  position: absolute;
+  z-index: 20;
+  inset-inline: 1rem;
+  inset-block-end: 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #f7f7f7;
+  pointer-events: none;
+}

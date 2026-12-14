@@ -31,6 +31,7 @@
     "jose": "^5.10.0",
     "mermaid": "^11.17.2",
     "next": "^16.2.9",
+    "photoswipe": "5.4.4",
     "posthog-js": "^1.289.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
