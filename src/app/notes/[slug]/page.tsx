@@ -16,6 +16,7 @@ import { formatDate } from '@/lib/utils';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
 import { absoluteUrl, pageMetadata } from '@/lib/site';
+import X100VIArticle from '@/components/X100VIArticle';
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -329,13 +330,17 @@ export default async function NotePage({ params }: NotePageProps) {
 
             {/* Note content */}
             <article className="prose dark:prose-invert max-w-none">
-              <ReactMarkdown
-                components={noteMarkdownComponents}
-                remarkPlugins={markdownRemarkPlugins}
-                rehypePlugins={markdownRehypePlugins}
-              >
-                {note.body}
-              </ReactMarkdown>
+              {slug === 'x100vi-film-simulation-loadout' ? (
+                <X100VIArticle />
+              ) : (
+                <ReactMarkdown
+                  components={noteMarkdownComponents}
+                  remarkPlugins={markdownRemarkPlugins}
+                  rehypePlugins={markdownRehypePlugins}
+                >
+                  {note.body}
+                </ReactMarkdown>
+              )}
             </article>
           </div>
         </SectionContainer>
