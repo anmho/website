@@ -116,7 +116,7 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
       gallery: element,
       children: 'a[data-pswp-width]',
       pswpModule: PhotoSwipe,
-      mainClass: 'film-photo-viewer',
+      mainClass: 'film-photo-viewer ' + styles.mat,
       showHideAnimationType: 'zoom',
       showAnimationDuration: 390,
       hideAnimationDuration: 280,
@@ -126,7 +126,7 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
       paddingFn: ({ x }) => ({
         top: 56,
         right: x < 640 ? 20 : 56,
-        bottom: 82,
+        bottom: 96,
         left: x < 640 ? 20 : 56,
       }),
     });

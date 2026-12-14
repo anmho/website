@@ -8,10 +8,12 @@
 
 .film-photo-viewer .film-photo-print::before {
   position: absolute;
-  inset: 0 auto auto 0;
+  inset: calc(-1 * var(--film-mat-edge)) auto auto calc(-1 * var(--film-mat-edge));
+  box-sizing: content-box;
   width: var(--film-print-width);
   height: var(--film-print-height);
-  box-shadow: 0 0 0 8px #fff;
+  border: var(--film-mat-edge) solid #fff;
+  border-block-end-width: var(--film-mat-bottom);
   pointer-events: none;
   content: '';
 }

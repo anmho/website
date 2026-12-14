@@ -1,6 +1,13 @@
+.mat,
+.print {
+  --film-mat-edge: clamp(0.45rem, 1.05vw, 0.9rem);
+  --film-mat-bottom: calc(var(--film-mat-edge) * 3.25);
+}
+
 .print {
   display: block;
-  padding: clamp(0.45rem, 1.05vw, 0.9rem);
+  padding: var(--film-mat-edge);
+  padding-block-end: var(--film-mat-bottom);
   background: #fff;
   box-shadow: 0 1px 0 #00000018, 0 12px 30px -15px #00000059;
 }
