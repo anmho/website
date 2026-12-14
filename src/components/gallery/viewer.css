@@ -6,8 +6,31 @@
   background: none;
 }
 
-.film-photo-viewer .pswp__img:not(.pswp__img--placeholder) {
-  box-shadow: 0 0 0 8px #fff;
+.film-photo-viewer .film-photo-print::before {
+  position: absolute;
+  inset: calc(-1 * var(--film-mat-edge)) auto auto calc(-1 * var(--film-mat-edge));
+  box-sizing: content-box;
+  width: var(--film-print-width);
+  height: var(--film-print-height);
+  border: var(--film-mat-edge) solid #fff;
+  border-block-end-width: var(--film-mat-bottom);
+  pointer-events: none;
+  content: '';
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .film-photo-viewer .film-photo-detail {
+    opacity: 0;
+  }
+
+  .film-photo-viewer .film-photo-detail-ready {
+    animation: film-photo-refine 200ms ease-out both;
+  }
+}
+
+@keyframes film-photo-refine {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .film-photo-viewer .pswp__film-caption {
