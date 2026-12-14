@@ -14,8 +14,8 @@ export const metadata = pageMetadata(
 export default function GalleryPage() {
   return (
     <main className="w-full text-gray-900 [--gallery-divider:#00000024] [--gallery-muted:#52525b] dark:text-gray-100 dark:[--gallery-divider:#ffffff2b] dark:[--gallery-muted:#a1a1aa]">
-      <Navbar />
-      <div className="flex flex-col items-center pt-32">
+      <Navbar mobileInFlow />
+      <div className="flex flex-col items-center sm:pt-32">
         <SectionContainer>
           <div className="min-w-0 w-full pb-24 pt-6 text-left sm:pt-12">
             <header className={styles.header}>
