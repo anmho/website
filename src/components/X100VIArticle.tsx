@@ -1,4 +1,7 @@
+import Link from 'next/link';
 import { comparisonFrames, recipes } from '@/lib/x100viRecipes';
+import { fieldGuidePhotoIds, galleryPhotos } from '@/lib/galleryPhotos';
+import PhotoPrint from './gallery/PhotoPrint';
 import X100VIPhotoComparison from './X100VIPhotoComparison';
 
 const menuOrder = [
@@ -11,6 +14,10 @@ const menuOrder = [
 
 export default function X100VIArticle() {
   const photographedScenes = comparisonFrames.filter((frame) => frame.files.length > 0);
+  const examples = fieldGuidePhotoIds.flatMap((id) => {
+    const photo = galleryPhotos.find((item) => item.id === id);
+    return photo ? [photo] : [];
+  });
 
   return (
     <div className="space-y-10 text-gray-700 dark:text-gray-300">
@@ -19,6 +26,23 @@ export default function X100VIArticle() {
         scene. Provia Rich on C1 is my everyday preset, Reggie’s Portra on C3 is
         my editorial preset, and Natural Ambience on C7 is my portrait preset.
       </p>
+
+      {examples.length > 0 && (
+        <section id="photographs" className="scroll-mt-24">
+          <h2 className="mb-4 text-2xl font-medium text-gray-900 dark:text-gray-100">From the coast</h2>
+          <div className="grid gap-6 sm:grid-cols-2">
+            {examples.map((photo) => (
+              <figure className="m-0" key={photo.id}>
+                <Link href={'/gallery#photos-' + (photo.takenOn ?? 'undated')} className="block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                  <PhotoPrint photo={photo} sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw" />
+                </Link>
+                <figcaption className="mt-3 text-sm">{photo.title}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-4 text-sm"><Link href="/gallery" className="underline underline-offset-4">See the full gallery</Link></p>
+        </section>
+      )}
 
       <section id="everyday-setup" className="scroll-mt-24">
         <h2 className="mb-3 text-2xl font-medium text-gray-900 dark:text-gray-100">Everyday setup</h2>
