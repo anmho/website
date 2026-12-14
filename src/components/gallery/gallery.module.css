@@ -1,8 +1,6 @@
 .print {
-  --print-edge: clamp(0.45rem, 1.05vw, 0.9rem);
   display: block;
-  padding: var(--print-edge);
-  padding-block-end: calc(var(--print-edge) * 3.25);
+  padding: clamp(0.45rem, 1.05vw, 0.9rem);
   background: #fff;
   box-shadow: 0 1px 0 #00000018, 0 12px 30px -15px #00000059;
 }
@@ -157,7 +155,7 @@
   display: grid;
   gap: clamp(1rem, 3vw, 2.25rem);
   align-items: start;
-  scroll-margin-top: 7rem;
+  scroll-margin-top: 2rem;
   padding-block: clamp(1.4rem, 4vw, 3.3rem);
   border-top: 1px solid var(--gallery-divider);
 }
@@ -206,6 +204,10 @@
   .timelineEntry {
     grid-template-columns: minmax(8rem, 1fr) minmax(0, 6fr);
   }
+}
+
+@media (min-width: 640px) {
+  .timelineEntry { scroll-margin-top: 7rem; }
 }
 
 @media (min-width: 1024px) {

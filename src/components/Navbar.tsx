@@ -73,7 +73,7 @@ function groupIsActive(pathname: string | null, group: NavGroup) {
   return group.items.some((item) => isPathActive(pathname, item.href));
 }
 
-function Navbar() {
+function Navbar({ mobileInFlow = false }: { mobileInFlow?: boolean }) {
   const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -235,7 +235,8 @@ function Navbar() {
       <div
         ref={navRef}
         className={cn(
-          'fixed left-0 top-0 z-50 flex h-24 w-full items-center justify-between transition-all duration-300',
+          'left-0 top-0 z-50 flex w-full items-center justify-between transition-all duration-300',
+          mobileInFlow ? 'relative h-20 sm:fixed sm:h-24' : 'fixed h-24',
           isScrolled
             ? 'border-b border-gray-200/30 bg-[#f4efe6]/90 backdrop-blur-xl dark:border-transparent dark:bg-black/50'
             : 'border-b border-transparent bg-transparent'

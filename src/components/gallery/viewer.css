@@ -7,7 +7,7 @@
 }
 
 .film-photo-viewer .pswp__img:not(.pswp__img--placeholder) {
-  box-shadow: 0 0 0 8px #fff, 0 18px 0 8px #fff;
+  box-shadow: 0 0 0 8px #fff;
 }
 
 .film-photo-viewer .pswp__film-caption {
