@@ -30,6 +30,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: '/articles', label: 'Articles' },
       { href: '/notes', label: 'Notes' },
+      { href: '/articles/x100vi-film-simulation-loadout', label: 'X100VI Recipes' },
       { href: '/learnings', label: 'Learnings' },
       { href: '/tenets', label: 'Tenets' },
     ],
@@ -49,6 +50,7 @@ const MOBILE_NAV_ITEMS: NavItem[] = [
   { href: '/', label: 'Home' },
   { href: '/articles', label: 'Articles' },
   { href: '/notes', label: 'Notes' },
+  { href: '/articles/x100vi-film-simulation-loadout', label: 'X100VI Recipes' },
   { href: '/learnings', label: 'Learnings' },
   { href: '/tenets', label: 'Tenets' },
   { href: '/readings', label: 'Readings' },
