@@ -56,6 +56,7 @@ const MOBILE_NAV_ITEMS: NavItem[] = [
   { href: '/readings', label: 'Readings' },
   { href: '/watch', label: 'Watch' },
   { href: '/resources', label: 'Bookmarks' },
+  { href: '/gallery', label: 'Gallery' },
   { href: '/about', label: 'About' },
 ];
 
@@ -391,6 +392,14 @@ function Navbar() {
               </div>
             );
           })}
+
+          <Link
+            href="/gallery"
+            className={linkClassName(isPathActive(pathname, '/gallery'))}
+            aria-current={isPathActive(pathname, '/gallery') ? 'page' : undefined}
+          >
+            Gallery
+          </Link>
 
           <Link
             href="/about"
