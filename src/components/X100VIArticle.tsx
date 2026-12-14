@@ -4,7 +4,7 @@ import X100VIPhotoComparison from './X100VIPhotoComparison';
 const menuOrder = [
   'Image Size', 'Image Quality', 'Film Simulation', 'Grain Effect',
   'Color Chrome Effect', 'Color Chrome FX Blue', 'Smooth Skin Effect',
-  'White Balance', 'Dynamic Range', 'Highlight', 'Shadow', 'Color',
+  'White Balance', 'Dynamic Range', 'D Range Priority', 'Highlight', 'Shadow', 'Color',
   'Sharpness', 'Noise Reduction', 'Clarity', 'Lens Modulation Optimizer',
   'Color Space',
 ];
@@ -15,9 +15,9 @@ export default function X100VIArticle() {
   return (
     <div className="space-y-10 text-gray-700 dark:text-gray-300">
       <p className="leading-relaxed">
-        I keep Provia Rich on C1 for everyday shots, Natural Ambience on C7 for
-        portraits, and Eddy’s Point &amp; Shoot on C4 for direct flash.
-        All seven slots shoot Fine JPEG + RAW at Large 3:2 with Clarity at 0.
+        I keep Provia Rich on C1 for daily shooting, Natural Ambience on C2 for
+        portraits, and CineStill 800T on C7 for available light at night.
+        All seven slots use Fine + RAW, Large 3:2, and Clarity 0.
       </p>
 
       <section id="loadout" className="scroll-mt-24">
@@ -40,7 +40,7 @@ export default function X100VIArticle() {
                 Camera settings <span className="sr-only">for {recipe.name}</span>
               </summary>
               <dl className="mt-3 divide-y divide-gray-200 dark:divide-gray-800">
-                {menuOrder.map((label) => (
+                {menuOrder.filter((label) => label in recipe.settings).map((label) => (
                   <div key={label} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-3 py-1.5">
                     <dt className="text-gray-600 dark:text-gray-400">{label}</dt>
                     <dd>{recipe.settings[label]}</dd>
@@ -64,7 +64,7 @@ export default function X100VIArticle() {
       <section id="camera-setup" className="scroll-mt-24">
         <h2 className="mb-3 text-2xl font-medium text-gray-900 dark:text-gray-100">In the field</h2>
         <ul className="list-disc space-y-2 pl-5 leading-relaxed">
-          <li><strong>Portraits and backlight.</strong> I use Black Mist when I want bright edges to bloom. I leave Clarity at 0 so I’m only adding optical diffusion.</li>
+          <li><strong>Diffusion.</strong> I use Black Mist for highlight bloom and shoot at Clarity 0. For softer JPEGs, try the published Clarity values during RAW conversion, −4 for Summer Chrome or −5 for CineStill 800T.</li>
           <li><strong>Cars and water.</strong> Rotate a polarizer to cut reflections, then check shutter speed. The filter costs light.</li>
           <li><strong>Bright skies.</strong> Try DR200 or DR400 for more highlight headroom. Both raise the minimum ISO.</li>
         </ul>
