@@ -230,16 +230,6 @@
   }
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .printLink img {
-    transition: transform 600ms cubic-bezier(0.2, 0.65, 0.3, 1);
-  }
-
-  .printLink:hover img {
-    transform: scale(1.055);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .enter { animation: none; }
   .enlarge, .switcher button { transition: none; }

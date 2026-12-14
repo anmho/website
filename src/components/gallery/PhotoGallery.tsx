@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { FiMaximize2 } from 'react-icons/fi';
+import PhotoSwipe from 'photoswipe';
 import PhotoSwipeLightbox from 'photoswipe/lightbox';
 import type { GalleryPhoto } from '@/lib/galleryPhotos';
 import PhotoPrint from './PhotoPrint';
@@ -114,7 +115,7 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
     const viewer = new PhotoSwipeLightbox({
       gallery: element,
       children: 'a[data-pswp-width]',
-      pswpModule: () => import('photoswipe'),
+      pswpModule: PhotoSwipe,
       mainClass: 'film-photo-viewer',
       showHideAnimationType: 'zoom',
       showAnimationDuration: 390,
@@ -133,6 +134,28 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
     viewer.addFilter('thumbEl', (thumbnail, itemData) => (
       itemData.element?.querySelector<HTMLElement>('[data-print-window]') ?? thumbnail ?? element
     ));
+    // The same frame stays in place while PhotoSwipe replaces the thumbnail.
+    viewer.on('imageSizeChange', ({ slide, width, height }) => {
+      slide.container.classList.add('film-photo-print');
+      slide.container.style.setProperty('--film-print-width', width + 'px');
+      slide.container.style.setProperty('--film-print-height', height + 'px');
+    });
+    viewer.on('contentAppendImage', ({ content }) => {
+      const image = content.element;
+      if (
+        !content.slide?.isFirstSlide ||
+        !(content.placeholder?.element instanceof HTMLImageElement) ||
+        !(image instanceof HTMLImageElement) ||
+        typeof image.decode !== 'function'
+      ) return;
+
+      // Keep the already visible thumbnail until the large image is decoded.
+      image.classList.add('film-photo-detail');
+      void image.decode().then(
+        () => image.classList.add('film-photo-detail-ready'),
+        () => image.classList.remove('film-photo-detail')
+      );
+    });
     viewer.on('uiRegister', () => {
       viewer.pswp?.ui?.registerElement({
         name: 'film-caption',
