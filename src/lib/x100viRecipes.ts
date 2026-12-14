@@ -7,6 +7,7 @@ export type Recipe = {
   source?: { label: string; href: string };
   settings: Record<string, string>;
   use: string;
+  exposure: string;
 };
 
 // Settings transcribed from anmho/x100vi-recipes (ce78e0e).
@@ -39,6 +40,7 @@ export const recipes: Recipe[] = [
       'Clarity': '0',
     },
     use: 'My default for cars, travel, and everyday photos. Color +2 gives Provia fuller color, with highlights and shadows at −1 for softer contrast.',
+    exposure: 'For food or buildings, start at f/4–5.6, 1/125 s, and Auto ISO 125–3200. Try 1/60 s for still subjects or 1/500–1/1000 s for moving cars. Allow ISO 6400 indoors if needed.',
   },
   {
     id: 'natural-ambience',
@@ -65,6 +67,7 @@ export const recipes: Recipe[] = [
       'Clarity': '0',
     },
     use: 'My first choice for portraits and indoor candids. Astia and Color +1 keep color gentle, and Ambience Priority retains some warmth indoors.',
+    exposure: 'Try f/2–2.8 for softer backgrounds and Auto ISO 250–6400. Start at 1/125 s for seated portraits or 1/250 s for people in motion.',
   },
   {
     id: 'fujicolor-100-industrial',
@@ -90,6 +93,7 @@ export const recipes: Recipe[] = [
       'Clarity': '0',
     },
     use: 'For quiet streets, train stations, and countryside. Reala Ace, Color −1, and Shadow +1.5 give it muted color and darker shadows. Check skin tones in daylight or mixed light with the fixed 3100 K white balance.',
+    exposure: 'Try f/4–5.6 for depth and Auto ISO 500–6400. Start at 1/250 s on the street, 1/500 s or faster for trains, or 1/60–1/125 s for still architecture.',
   },
   {
     id: 'eddys-point-and-shoot',
@@ -117,6 +121,7 @@ export const recipes: Recipe[] = [
       'Clarity': '0',
     },
     use: 'For direct flash, parties, and quick snapshots. Classic Negative, Strong/Large grain, and Sharpness −4 give it a disposable-camera look.',
+    exposure: 'Start at f/2.8–4 for group depth, 1/125–1/250 s with the mechanical shutter, and Auto ISO 250–1600. Adjust flash compensation for distance and how much room light you want.',
   },
   {
     id: 'summer-chrome',
@@ -144,6 +149,7 @@ export const recipes: Recipe[] = [
       'Clarity': '0',
     },
     use: 'For beaches and golden-hour landscapes. Classic Chrome, the R +5 / B −6 white balance shift, and Color +4 give it a strong golden cast. Highlights and shadows at −2 keep contrast soft.',
+    exposure: 'In daylight, try f/4–5.6, 1/250–1/500 s, and ISO 125–800. At golden hour, try f/2.8–4, 1/125–1/250 s, and Auto ISO 125–1600. Speed up if the highlights are clipping.',
   },
   {
     id: 'eterna-ethereal',
@@ -172,6 +178,7 @@ export const recipes: Recipe[] = [
       'Clarity': '0',
     },
     use: 'For fog, overcast landscapes, and window light. Eterna and tone settings of −1 soften contrast, and unshifted Auto white balance keeps the color restrained.',
+    exposure: 'Try f/4–5.6 for landscape depth and Auto ISO 250–3200. Start at 1/60–1/125 s for still scenes or 1/250 s for movement. Use a tripod for longer exposures.',
   },
   {
     id: 'cinestill-800t',
@@ -198,6 +205,7 @@ export const recipes: Recipe[] = [
       'Clarity': '0',
     },
     use: 'For neon, gas stations, and cars at night in available light. Fluorescent 3 at R −6 / B −4 gives a cyan-green cast, with coarse grain and deep shadows. DR400 needs ISO 500 or higher.',
+    exposure: 'Try f/2–2.8 and Auto ISO 500–6400. Start at 1/125 s handheld or 1/250 s for movement. For still signs, try 1/30–1/60 s. The source suggests −1/3 to +2/3 EV when using exposure compensation.',
   },
 ];
 

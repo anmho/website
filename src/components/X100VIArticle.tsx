@@ -34,6 +34,10 @@ export default function X100VIArticle() {
             </h3>
             <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{recipe.simulation}</p>
             <p className="mt-2 leading-relaxed">{recipe.use}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              <strong className="font-medium text-gray-900 dark:text-gray-100">Starting exposure.</strong>{' '}
+              {recipe.exposure}
+            </p>
 
             <details className="mt-2 text-sm">
               <summary className="w-fit cursor-pointer font-medium text-gray-900 dark:text-gray-100">
@@ -66,7 +70,8 @@ export default function X100VIArticle() {
         <ul className="list-disc space-y-2 pl-5 leading-relaxed">
           <li><strong>Diffusion.</strong> I use Black Mist for highlight bloom and shoot at Clarity 0. For softer JPEGs, try the published Clarity values during RAW conversion, −4 for Summer Chrome or −5 for CineStill 800T.</li>
           <li><strong>Cars and water.</strong> Rotate a polarizer to cut reflections, then check shutter speed. The filter costs light.</li>
-          <li><strong>Bright skies.</strong> Try DR200 or DR400 for more highlight headroom. Both raise the minimum ISO.</li>
+          <li><strong>Exposure.</strong> Aperture sets depth of field and how much light enters. Shutter speed sets motion blur. Use ISO to make up the exposure after choosing those two. Stabilization helps steady the camera, but moving subjects still need a fast shutter.</li>
+          <li><strong>Dynamic range.</strong> DR200 starts at ISO 250 and DR400 at ISO 500. The exposure ranges above are starting points. Adjust them for the light, subject movement, and highlights.</li>
         </ul>
       </section>
 
@@ -76,6 +81,8 @@ export default function X100VIArticle() {
         <a className="underline underline-offset-4" href="https://github.com/anmho/x100vi-recipes">All seven recipe files</a>
         <span aria-hidden="true"> · </span>
         <a className="underline underline-offset-4" href="https://fujifilm-dsc.com/en/manual/x100vi/menu_shooting/image_quality_setting/">Fujifilm image quality menu</a>
+        <span aria-hidden="true"> · </span>
+        <a className="underline underline-offset-4" href="https://fujifilm-dsc.com/en/manual/x100vi/taking_photo/flash/">Fujifilm flash guide</a>
       </p>
     </div>
   );
