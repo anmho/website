@@ -52,6 +52,12 @@ export default function X100VIArticle() {
             faster for action, and 1/15–1/30 s for deliberate blur.
             <a className="ml-1 underline underline-offset-4" href="https://fujifilm-dsc.com/en/manual/x100vi/taking_photo/shooting_mode/">Fujifilm’s shooting modes</a>
           </p>
+          <p className="mt-2">
+            Use Q to reach the recipe selector and the joystick to move the focus
+            point. I use the electronic viewfinder to check exposure and white
+            balance before taking the shot.
+            <a className="ml-1 underline underline-offset-4" href="https://fujifilm-dsc.com/en/manual/x100vi/about_this_camera/parts/">Fujifilm’s camera controls</a>
+          </p>
         </details>
       </section>
 
@@ -98,6 +104,14 @@ export default function X100VIArticle() {
             </details>
           </section>
         ))}
+        <details className="mt-3 text-sm leading-relaxed">
+          <summary className="w-fit cursor-pointer font-medium text-gray-900 dark:text-gray-100">When I switch recipes</summary>
+          <ul className="mt-2 list-disc space-y-2 pl-5">
+            <li>Provia Rich for the whole scene, Natural Ambience when a person is the focus.</li>
+            <li>Fujicolor 100 Industrial for muted color and a fixed white balance. Reggie’s Portra for a composed editorial look under changing light. Eddy’s for quick, grainy flash snapshots.</li>
+            <li>Summer Chrome for golden warmth. Eterna Ethereal for soft contrast and subdued color. For portraits, I start with Natural Ambience and switch to Eterna when I want the light to set the mood.</li>
+          </ul>
+        </details>
       </section>
 
       <section id="camera-setup" className="scroll-mt-24">
@@ -124,10 +138,26 @@ export default function X100VIArticle() {
           The top exposure compensation dial is separate from the flash adjustment.
           <a className="ml-1 underline underline-offset-4" href="https://fujifilm-dsc.com/en/manual/x100vi/taking_photo/flash/">Fujifilm’s flash guide</a>
         </p>
+        <p className="mt-2 leading-relaxed">
+          At the same aperture and ISO, 1/60 s keeps more room light than 1/125 s.
+          Try 1/250 s for dancing if the ambient light is causing blur. For motion
+          trails, try 1/15 s with Eddy’s Point &amp; Shoot.
+        </p>
         <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
           <li><strong>Black Mist.</strong> Use it for highlight bloom. For more softness after shooting, try Clarity −4 during RAW conversion of Summer Chrome frames.</li>
           <li><strong>Built-in ND.</strong> Use the four-stop filter to shoot at f/2 or slow the shutter in bright light. Leave it off at night. <a className="underline underline-offset-4" href="https://fujifilm-dsc.com/en/manual/x100vi/menu_shooting/shooting_setting/">Fujifilm’s shooting menu</a></li>
           <li><strong>Polarizer.</strong> Rotate it to cut glare on cars and water, then check shutter speed.</li>
+          <li><strong>Lens hood.</strong> Use it to cut stray light. Take it off if it casts a shadow with the built-in flash.</li>
+        </ul>
+      </section>
+
+      <section id="quick-fixes" className="scroll-mt-24">
+        <h2 className="mb-3 text-2xl font-medium text-gray-900 dark:text-gray-100">Quick fixes</h2>
+        <ul className="list-disc space-y-2 pl-5 leading-relaxed">
+          <li><strong>Blurred faces.</strong> Try 1/250 s. Stabilization helps with camera shake, while shutter speed controls subject blur.</li>
+          <li><strong>Orange skin.</strong> Switch from Summer Chrome to Natural Ambience or adjust white balance when developing the RAW.</li>
+          <li><strong>Dark frame or harsh flash.</strong> Use the top dial for overall exposure and the flash menu for flash brightness. If the flash looks fine but the room is dark, slow the shutter to let in more room light.</li>
+          <li><strong>Pause after each shot.</strong> Check that Clarity is at 0. If the slowdown starts during a burst, let the buffer clear.</li>
         </ul>
       </section>
 
