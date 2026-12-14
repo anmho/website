@@ -13,14 +13,16 @@ export default function PhotoPrint({
 }) {
   return (
     <span className={styles.print}>
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        width={photo.width}
-        height={photo.height}
-        sizes={sizes}
-        preload={priority}
-      />
+      <span className={styles.printWindow} data-print-window>
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          sizes={sizes}
+          preload={priority}
+        />
+      </span>
     </span>
   );
 }
