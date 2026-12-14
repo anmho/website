@@ -167,11 +167,12 @@ export default function X100VIArticle() {
           Try 1/250 s for dancing if the ambient light is causing blur. For motion
           trails, try 1/15 s with Eddy’s Point &amp; Shoot.
         </p>
+        <h3 id="hood-and-filters" className="mt-6 scroll-mt-24 text-lg font-medium text-gray-900 dark:text-gray-100">My hood and filters</h3>
         <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
-          <li><strong>Black Mist.</strong> Use it for highlight bloom. For more softness after shooting, try Clarity −4 during RAW conversion of Summer Chrome frames.</li>
+          <li><strong>Freewell lens hood.</strong> I use it to cut stray light. I take it off if it casts a shadow with the built-in flash.</li>
+          <li><strong>Circular polarizer (CPL).</strong> I rotate it to cut glare on water or car paint, then check the shutter speed.</li>
+          <li><strong>Black Mist diffusion filter.</strong> I use it to soften highlights and add glow around bright lights. For a softer Summer Chrome JPEG, try Clarity −4 during in-camera RAW conversion.</li>
           <li><strong>Built-in ND.</strong> Use the four-stop filter to shoot at f/2 or slow the shutter in bright light. Leave it off at night. <a className="underline underline-offset-4" href="https://fujifilm-dsc.com/en/manual/x100vi/menu_shooting/shooting_setting/">Fujifilm’s shooting menu</a></li>
-          <li><strong>Polarizer.</strong> Rotate it to cut glare on cars and water, then check shutter speed.</li>
-          <li><strong>Lens hood.</strong> Use it to cut stray light. Take it off if it casts a shadow with the built-in flash.</li>
         </ul>
       </section>
 

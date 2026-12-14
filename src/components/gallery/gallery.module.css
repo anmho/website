@@ -92,6 +92,10 @@
   position: relative;
 }
 
+.printLink[data-zoom-source] {
+  opacity: 0;
+}
+
 .printLink:focus-visible,
 .switcher button:focus-visible,
 .dateLinks a:focus-visible {
