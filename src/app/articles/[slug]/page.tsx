@@ -21,6 +21,7 @@ import { formatDate } from '@/lib/utils';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
 import { absoluteUrl, pageMetadata } from '@/lib/site';
+import X100VIArticle from '@/components/X100VIArticle';
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -469,13 +470,17 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
               {/* Article content */}
               <article className="prose prose-lg dark:prose-invert max-w-none">
-                <ReactMarkdown
-                  components={markdownComponents}
-                  remarkPlugins={markdownRemarkPlugins}
-                  rehypePlugins={markdownRehypePlugins}
-                >
-                  {processedContent}
-                </ReactMarkdown>
+                {slug === 'x100vi-film-simulation-loadout' ? (
+                  <X100VIArticle />
+                ) : (
+                  <ReactMarkdown
+                    components={markdownComponents}
+                    remarkPlugins={markdownRemarkPlugins}
+                    rehypePlugins={markdownRehypePlugins}
+                  >
+                    {processedContent}
+                  </ReactMarkdown>
+                )}
               </article>
             </div>
 
