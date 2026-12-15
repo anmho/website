@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 610" role="img" aria-labelledby="t d">
+<title id="t">PodDisruptionBudget for six replicas with maxUnavailable set to one</title>
+<desc id="d">Six Ready pods allow one eviction. With five Ready and one Pending, another healthy eviction is rejected. Once all six are Ready again and status updates, one eviction is allowed.</desc>
+<style>
+text{font:17px Arial,sans-serif;fill:#233950}
+.h{font:bold 21px Arial}.k{font:bold 14px Arial;letter-spacing:1.5px;fill:#245c94}
+.n{font:bold 34px Arial;fill:#096c60;text-anchor:middle}.w{fill:#99450e}
+</style>
+<defs>
+<g id="ready"><circle r="17" fill="#096c60"/><path d="M-8 0L-2 6 9-6" fill="none" stroke="white" stroke-width="3"/></g>
+<g id="five"><use href="#ready"/><use href="#ready" x="48"/><use href="#ready" x="96"/><use href="#ready" x="144"/><use href="#ready" x="192"/></g>
+<g id="six"><use href="#five"/><use href="#ready" x="240"/></g>
+<g id="next" fill="#245c94"><path d="M-1 0H1V52H7L0 62 -7 52H-1Z"/></g>
+</defs>
+<rect width="1080" height="610" fill="white"/>
+<text x="36" y="48" style="font:bold 28px Arial">PodDisruptionBudget for six replicas</text>
+<text x="36" y="84" style="font-family:monospace">maxUnavailable: 1</text>
+<text x="280" y="84">At least five pods must remain Ready for a healthy eviction to proceed.</text>
+<text class="k" x="54" y="139">SERVICE PODS</text>
+<text class="k" x="386" y="139">READINESS AND EVICTION</text>
+<text x="910" y="139" style="font:bold 16px monospace;text-anchor:middle">disruptionsAllowed</text>
+<rect x="26" y="158" width="1028" height="98" rx="8" fill="#eaf7f4"/>
+<use href="#six" x="76" y="207"/>
+<text class="h" x="386" y="200">6 Ready</text>
+<text x="386" y="229">One healthy pod can be evicted.</text>
+<text class="n" x="910" y="218">1</text>
+<use href="#next" x="76" y="256"/>
+<text x="110" y="293">Eviction admitted • one pod leaves and its replacement is Pending</text>
+<rect x="26" y="318" width="1028" height="98" rx="8" fill="#fff4e6"/>
+<use href="#five" x="76" y="367"/>
+<circle cx="316" cy="367" r="16" fill="white" stroke="#99450e" stroke-width="2" stroke-dasharray="5 3"/>
+<text class="h" x="386" y="360">5 Ready · 1 Pending</text>
+<text class="w" x="386" y="389">Second healthy eviction rejected (HTTP 429).</text>
+<text class="n w" x="910" y="378">0</text>
+<use href="#next" x="76" y="416"/>
+<text x="110" y="453">Replacement becomes Ready • PDB controller updates status</text>
+<rect x="26" y="478" width="1028" height="98" rx="8" fill="#eaf7f4"/>
+<use href="#six" x="76" y="527"/>
+<text class="h" x="386" y="520">6 Ready</text>
+<text x="386" y="549">Budget reopens for one healthy eviction.</text>
+<text class="n" x="910" y="538">1</text>
+</svg>

@@ -1,5 +1,12 @@
 [
   {
+    "slug": "pod-disruption-budgets-in-production",
+    "title": "PodDisruptionBudgets in Production: The Drain That Wouldn’t Finish",
+    "date": "2026-12-15",
+    "excerpt": "A production node drain stalls at HTTP 429. Follow the incident through PDB status, unhealthy replacements, rollout boundaries, and a practical maintenance runbook.",
+    "readTime": "8 min read"
+  },
+  {
     "slug": "x100vi-film-simulation-loadout",
     "title": "Fujifilm X100VI Photography Field Guide",
     "date": "2026-12-13",

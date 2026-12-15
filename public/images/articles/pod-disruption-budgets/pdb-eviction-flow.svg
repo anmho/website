@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 704" role="img" aria-labelledby="t d">
+<title id="t">Voluntary node drain with a PodDisruptionBudget</title>
+<desc id="d">For a healthy pod, kubectl drain retries after HTTP 429 if the budget blocks eviction. Admission starts deletion. Graceful termination and replacement can overlap.</desc>
+<style>
+text{font:16px Arial,sans-serif;fill:#233950;text-anchor:middle}
+.h{font-weight:bold;font-size:19px}.k{font:bold 14px Arial;letter-spacing:1.5px;fill:#245c94}
+.b{fill:white;stroke:#9caec0}.a{fill:none;stroke:#245c94;stroke-width:2;marker-end:url(#m)}
+.r{fill:#096c60}.w{fill:#99450e}
+</style>
+<defs><marker id="m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path fill="#245c94" d="M0 0L8 4 0 8Z"/></marker></defs>
+<rect width="1080" height="704" fill="white"/>
+<text x="540" y="43" style="font:bold 28px Arial">Voluntary node drain with a PodDisruptionBudget</text>
+<rect x="24" y="70" width="1032" height="208" rx="10" fill="#eff5fb"/>
+<text class="k" x="142" y="100">EVICTION CONTROL</text>
+<path class="a" stroke-dasharray="6 4" d="M886 166V131H174V166"/>
+<text class="w" x="586" y="119">Would breach budget → HTTP 429 → wait and retry</text>
+<g class="b">
+<rect x="46" y="166" width="256" height="88" rx="6"/>
+<rect x="395" y="166" width="290" height="88" rx="6"/>
+<rect x="738" y="166" width="296" height="88" rx="6"/>
+</g>
+<text class="h" x="174" y="202">Platform operator</text>
+<text x="174" y="230" style="font-family:monospace">kubectl drain</text>
+<path class="a" d="M302 210H393"/>
+<text x="348" y="199">POST</text>
+<text class="h" x="540" y="202">Kubernetes API server</text>
+<text x="540" y="230">Eviction API • healthy pod</text>
+<path class="a" d="M685 210H736"/>
+<text x="711" y="198">read</text>
+<text class="h" x="886" y="202">PDB admission check</text>
+<text x="886" y="230">status.disruptionsAllowed &gt; 0?</text>
+<path class="a" d="M886 254V338H238V390"/>
+<path class="a" d="M767 338V390"/>
+<text class="h" x="556" y="319">Admitted → reserve one disruption and mark the pod for deletion</text>
+<rect x="24" y="390" width="428" height="116" rx="8" fill="#eff5fb"/>
+<text class="k" x="238" y="419">DRAINING NODE</text>
+<text class="h" x="238" y="450">Kubelet</text>
+<text x="238" y="479">Begins graceful pod termination</text>
+<rect class="b" x="24" y="534" width="428" height="146" rx="8"/>
+<text class="k" x="238" y="566">OUTSIDE THE EVICTION GATE</text>
+<text x="238" y="598">The PDB does not gate involuntary node</text>
+<text x="238" y="622">failure or Deployment rolling updates.</text>
+<text x="238" y="654">Both can reduce the remaining budget.</text>
+<rect x="478" y="390" width="578" height="290" rx="8" fill="#eaf7f4"/>
+<text class="k r" x="767" y="419">RECOVERY</text>
+<text class="h" x="767" y="454">Deployment’s ReplicaSet controller</text>
+<path class="a" d="M767 466V510"/><path class="a" d="M767 548V592"/>
+<text x="893" y="492">Creates replacement pod</text>
+<text class="h" x="767" y="536">Scheduler</text>
+<text x="893" y="574">Binds pod to another node</text>
+<text class="h" x="767" y="618">Replacement pod becomes Ready</text>
+<text class="r" x="767" y="651">PDB controller recalculates the allowance</text>
+</svg>
