@@ -10,9 +10,9 @@ That distinction is the point of a PodDisruptionBudget (PDB). A PDB is a coordin
 
 The service had six payment API replicas, spread across three zones. Its PDB required at least five healthy replicas. All six were Ready when the drain began. The first eviction was admitted, but the replacement pod failed its readiness probe after a recent dependency configuration change. The service now had five Ready replicas and one replacement that was Running but not Ready.
 
-The Eviction API admitted the first request. That pod became unavailable, so only four healthy replicas remained. The next eviction would violate `minAvailable: 5`, and the API rejected it. The drain retried, correctly, because it could not know whether a replacement would become healthy in a few seconds or never.
+The Eviction API admitted the first request. As that pod terminated, five healthy replicas remained; its replacement had not passed readiness, so the budget was exhausted. A second eviction would leave only four healthy replicas, below `minAvailable: 5`, and the API rejected it with HTTP 429. The drain retried, correctly, because it could not know whether a replacement would become healthy in a few seconds or never.
 
-The PDB did not create the unhealthy pod or make the four healthy replicas unhealthy. It surfaced that the service had no spare availability for another voluntary disruption while already degraded. The repair was not to disable every budget. The team first checked request volume, error rate, readiness failures, pod placement, and the PDB's live status; then it chose whether to restore application health or proceed with a bounded risk.
+The PDB did not create the unhealthy pod or make the five healthy replicas unhealthy. It surfaced that the service had no spare availability for another voluntary disruption while already degraded. The repair was not to disable every budget. The team first checked request volume, error rate, readiness failures, pod placement, and the PDB's live status; then it chose whether to restore application health or proceed with a bounded risk.
 
 > **Staff-level reading:** `disruptionsAllowed` is a current admission decision derived from observed health and desired replicas. It is not a promise that the cluster will retain that many healthy pods under every failure, and it can change as controllers and health signals converge.
 
